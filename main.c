@@ -5,6 +5,7 @@
 #include "application/gcoap_sender.h"
 #include "application/gpio_handler.h"
 #include "application/hw38_handler.h"
+#include "application/led_matrix_1088bs_handler.h"
 #include "application/saul_receiver.h"
 
 int main(void)
@@ -18,6 +19,10 @@ int main(void)
     }
     if (hw38_handler_init() < 0) {
         puts("HW-38 soil moisture sensor initialization failed");
+        return 1;
+    }
+    if (led_matrix_1088bs_init() < 0) {
+        puts("1088BS LED matrix initialization failed");
         return 1;
     }
     gcoap_server_init();
