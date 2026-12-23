@@ -2,7 +2,7 @@
 APPLICATION = AIT-PR-03
 
 # Change this to your board if you want to build for a different board
-BOARD ?= native
+BOARD ?= adafruit-feather-nrf52840-sense
 
 # This has to be the absolute path to the RIOT base directory:
 CurrentDirectory = $(CURDIR)/../
@@ -29,6 +29,10 @@ USEMODULE += gnrc_icmpv6_echo
 
 # SAUL sensor/actuator registry and automatic device initialization.
 USEMODULE += saul_default
+
+# Direct GPIO access and button interrupt handling for the Feather Sense.
+USEMODULE += periph_gpio
+USEMODULE += periph_gpio_irq
 
 # CoAP client/server support and the helper modules used by the gcoap CLI.
 USEMODULE += gcoap
