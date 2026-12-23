@@ -4,6 +4,7 @@
 #include "application/gcoap_receiver.h"
 #include "application/gcoap_sender.h"
 #include "application/gpio_handler.h"
+#include "application/hw38_handler.h"
 #include "application/saul_receiver.h"
 
 int main(void)
@@ -13,6 +14,10 @@ int main(void)
     saul_init();
     if (gpio_handler_init() < 0) {
         puts("GPIO handler initialization failed");
+        return 1;
+    }
+    if (hw38_handler_init() < 0) {
+        puts("HW-38 soil moisture sensor initialization failed");
         return 1;
     }
     gcoap_server_init();
